@@ -79,7 +79,7 @@
       "effect": "4.1.0",
       "fast-check": "4.9.0",
       "cross-spawn": "7.1.2",
-      "hono": "4.13.13",
+      "hono": "4.13.16",
       "fuzzysort": "3.1.0",
       "get-east-asian-width": "1.6.0",
       "luxon": "3.6.1",
@@ -118,7 +118,7 @@
     "@types/mime-types": "3.0.1",
     "@types/react": "19.2.17",
     "@typescript/native": "catalog:",
-    "glob": "13.0.5",
+    "glob": "14.0.6",
     "husky": "9.1.7",
     "oxlint": "1.93.0",
     "prettier": "3.6.2",
@@ -155,7 +155,12 @@
     "bun-types": "1.4.4",
     "effect": "catalog:",
     "open": "11.0.4",
-    "solid-js": "catalog:"
+    "solid-js": "catalog:",
+    "engine.io-client/ws": "8.23.1",
+    "satori/fflate": "0.7.5",
+    "@ai-sdk/openai-compatible/@ai-sdk/provider-utils": "4.0.33",
+    "gitlab-ai-provider/@ai-sdk/provider-utils": "4.0.33",
+    "@cloudflare/config/zod": "4.6.7"
   },
   "patchedDependencies": {
     "@ai-sdk/openai-compatible@2.0.41": "patches/@ai-sdk%2Fopenai-compatible@2.0.41.patch",

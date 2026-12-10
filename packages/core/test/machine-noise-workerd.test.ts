@@ -3,7 +3,7 @@ import path from "node:path"
 import { Miniflare } from "miniflare"
 import vectors from "./fixture/noise-xx-vectors.json"
 
-// noise.ts inside real workerd (the version wrangler 4.110.0 runs), whose node:crypto cannot use a raw X25519 peer key
+// noise.ts inside real workerd (the version Miniflare bundles), whose node:crypto cannot use a raw X25519 peer key
 // and fails AES-GCM with an empty ad or empty text. A regression here passes every Bun test and fails only on Workers.
 
 const all = [...vectors["cacophony.txt"], ...vectors["snow.txt"]]
@@ -21,10 +21,21 @@ describe.skipIf(process.platform === "win32")("Noise in workerd", () => {
     })
     if (!build.success) throw new AggregateError(build.logs, "Could not bundle the workerd fixture")
     state.miniflare = new Miniflare({
-      compatibilityDate: "2026-07-01",
-      compatibilityFlags: ["nodejs_compat"],
-      modules: true,
-      script: await build.outputs[0].text(),
+      cf: false,
+      workers: [
+        {
+          config: {
+            name: "noise-workerd",
+            compatibilityDate: "2026-07-01",
+            compatibilityFlags: ["nodejs_compat"],
+            triggers: [{ type: "fetch", pattern: "*/*" }],
+            manifest: {
+              mainModule: "worker.js",
+              modules: { "worker.js": { type: "esm", contents: await build.outputs[0].text() } },
+            },
+          },
+        },
+      ],
     })
     state.url = await state.miniflare.ready
   })
